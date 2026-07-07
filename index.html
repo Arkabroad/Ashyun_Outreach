@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ashyun Bhandari , Cold Outreach Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #090B0F;
+  --bg2: #0F1218;
+  --bg3: #151820;
+  --surface: #1A1D26;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.04);
+  --violet: #7C6FE8;
+  --violet-soft: rgba(124,111,232,0.12);
+  --violet-mid: rgba(124,111,232,0.25);
+  --cream: #EDE9E3;
+  --cream2: rgba(237,233,227,0.65);
+  --cream3: rgba(237,233,227,0.35);
+  --cream4: rgba(237,233,227,0.1);
+  --teal: #3DB89A;
+  --teal-soft: rgba(61,184,154,0.1);
+  --amber: #D4973F;
+  --red: #E05252;
+  --green: #4ADE80;
+  --green-soft: rgba(74,222,128,0.08);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Syne', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { display: flex; flex-direction: column; font-family: var(--sans); color: var(--cream); }
+
+/* TOPBAR */
+.topbar {
+  flex-shrink: 0; height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.tb-brand { font-family: var(--serif); font-size: 20px; color: var(--cream); }
+.tb-brand span { color: var(--violet); }
+.tb-client { text-align: center; }
+.tb-client .name { font-weight: 600; font-size: 13px; color: var(--cream); }
+.tb-client .role { font-family: var(--mono); font-size: 9px; color: var(--cream3); letter-spacing: 0.5px; margin-top: 2px; }
+.tb-status { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 9px; color: var(--teal); letter-spacing: 1px; text-transform: uppercase; }
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* TABS */
+.tabs { flex-shrink: 0; height: 44px; display: flex; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 24px; gap: 4px; }
+.tab {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--cream3); padding: 0 18px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--cream2); }
+.tab.active { color: var(--violet); border-bottom-color: var(--violet); }
+.tab-badge {
+  font-size: 8.5px; width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream4); color: var(--cream2);
+}
+.tab.active .tab-badge { background: var(--violet-soft); color: var(--violet); }
+
+/* MAIN */
+.main { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+.panel { display: none; flex: 1; overflow: hidden; }
+.panel.active { display: flex; }
+
+/* COMPANIES PANEL */
+#panel-companies { flex-direction: row; }
+.co-sidebar { width: 220px; overflow-y: auto; background: var(--bg2); border-right: 1px solid var(--border); flex-shrink: 0; }
+.sb-label { font-family: var(--mono); font-size: 7px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); padding: 14px 14px 6px; }
+.sidebar-featured {
+  padding: 12px 14px; cursor: pointer; border-left: 3px solid var(--violet); background: var(--violet-soft);
+  transition: background 0.15s;
+}
+.sidebar-featured:hover { background: rgba(124,111,232,0.18); }
+.sidebar-featured.active { background: rgba(124,111,232,0.28); }
+.sidebar-featured .eyebrow { font-family: var(--mono); font-size: 8px; color: var(--violet); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.sidebar-featured .co-name { font-size: 13px; font-weight: 700; color: var(--cream); }
+.sidebar-featured .co-sub { font-size: 10.5px; color: var(--cream3); margin-top: 2px; }
+
+.sidebar-item {
+  display: flex; gap: 10px; padding: 10px 14px; cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background 0.15s;
+}
+.sidebar-item:hover { background: rgba(255,255,255,0.02); }
+.sidebar-item.active { background: rgba(255,255,255,0.03); }
+.sidebar-item.tier1.active { border-left-color: var(--violet); }
+.sidebar-item.tier2.active { border-left-color: var(--teal); }
+.sidebar-item .idx { font-family: var(--mono); font-size: 9px; color: var(--cream3); flex-shrink: 0; width: 16px; }
+.sidebar-item.tier1.active .idx { color: var(--violet); }
+.sidebar-item.tier2.active .idx { color: var(--teal); }
+.sidebar-item .info .co-name { font-size: 11.5px; font-weight: 600; color: var(--cream); }
+.sidebar-item .info .co-sector { font-size: 9.5px; color: var(--cream3); margin-top: 1px; }
+
+.co-detail { flex: 1; overflow-y: auto; padding: 40px 48px; }
+.co-detail-view { display: none; }
+.co-detail-view.active { display: block; }
+.co-eyebrow { font-family: var(--mono); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.co-eyebrow.t1 { color: var(--violet); }
+.co-eyebrow.t2 { color: var(--teal); }
+.co-title { font-family: var(--serif); font-size: 48px; line-height: 1.0; color: var(--cream); margin-bottom: 10px; }
+.co-sector-line { font-family: var(--mono); font-size: 9px; color: var(--cream3); padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+
+.numbers-row { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.num-pill { font-family: var(--mono); font-size: 10px; color: var(--violet); background: var(--violet-soft); border: 1px solid var(--violet-mid); padding: 6px 12px; border-radius: 20px; }
+
+.co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+.co-grid h4 { font-family: var(--mono); font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); margin-bottom: 10px; }
+.job-title-line { font-size: 12.5px; color: var(--teal); margin-bottom: 6px; }
+.tmpl-letter { font-family: var(--serif); font-size: 52px; color: var(--cream4); line-height: 1; }
+.tmpl-name { font-family: var(--mono); font-size: 10px; color: var(--cream2); margin-top: 4px; letter-spacing: 1px; }
+
+.context-card { background: var(--bg2); border-radius: 6px; padding: 26px 28px; }
+.context-card.t1 { border-top: 3px solid var(--violet); }
+.context-card.t2 { border-top: 3px solid var(--teal); }
+.context-card .label { font-family: var(--mono); font-size: 7.5px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.context-card.t1 .label { color: var(--violet); }
+.context-card.t2 .label { color: var(--teal); }
+.context-card .body { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 17px; color: var(--cream); line-height: 1.65; }
+
+/* SCRIPTS PANEL */
+#panel-scripts { flex-direction: column; }
+.scripts-head { flex-shrink: 0; padding: 28px 32px 0; }
+.scripts-head h2 { font-family: var(--serif); font-size: 26px; color: var(--cream); }
+.scripts-head h2 em { font-style: italic; color: var(--violet); }
+.scripts-head .sub { font-size: 11px; color: var(--cream3); margin-top: 4px; margin-bottom: 20px; }
+.tmpl-choices { display: flex; gap: 0; }
+.tmpl-choice {
+  flex: 1; border: 1px solid var(--border); border-bottom: none; border-radius: 6px 6px 0 0;
+  padding: 14px 16px; cursor: pointer; transition: background 0.15s;
+}
+.tmpl-choice:hover { background: rgba(255,255,255,0.02); }
+.tmpl-choice.active { background: var(--violet-soft); border-color: var(--violet-mid); }
+.tmpl-choice .big-letter { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--cream4); }
+.tmpl-choice.active .big-letter { color: var(--violet); }
+.tmpl-choice .t-name { font-family: var(--mono); font-size: 9px; color: var(--cream2); margin-top: 6px; letter-spacing: 1px; }
+.tmpl-choice .t-for { font-size: 8px; color: var(--cream3); font-weight: 400; margin-top: 3px; }
+
+.scripts-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 32px 40px; }
+.conn-strip {
+  border-left: 3px solid var(--violet); background: var(--bg2); border-radius: 4px;
+  padding: 14px 18px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+}
+.conn-strip .cs-label { font-family: var(--mono); font-size: 8px; color: var(--violet); letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; }
+.conn-strip .cs-count { font-family: var(--mono); font-size: 9px; color: var(--cream3); flex-shrink: 0; }
+.conn-strip .cs-text { font-size: 12.5px; color: var(--cream); flex: 1; }
+
+.tmpl-panel { display: none; }
+.tmpl-panel.active { display: block; }
+.tmpl-block { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.tmpl-block-head { background: var(--bg3); padding: 12px 20px; font-family: var(--mono); font-size: 9px; color: var(--cream3); letter-spacing: 1px; text-transform: uppercase; }
+.tmpl-block-body { padding: 20px 24px; font-size: 13px; color: var(--cream2); line-height: 1.85; white-space: pre-wrap; }
+.tmpl-block-footer { border-top: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.wc { font-family: var(--mono); font-size: 9px; color: var(--cream3); }
+
+/* REPLIES PANEL */
+#panel-replies { flex-direction: column; }
+.replies-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 32px 48px; }
+.reply-card { flex-shrink: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-top: 12px; }
+.reply-card:first-child { margin-top: 0; }
+.reply-head { background: var(--bg3); padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+.reply-head .rnum { font-family: var(--mono); font-size: 9px; color: var(--violet); }
+.reply-head .rsit { font-size: 13px; font-weight: 600; color: var(--cream); }
+.reply-body { padding: 16px 20px; font-size: 13px; color: var(--cream2); line-height: 1.85; white-space: pre-wrap; }
+.reply-footer { flex-shrink: 0; border-top: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: flex-end; }
+
+/* WARM UP PANEL */
+#panel-warmup { flex: 1; min-height: 0; overflow-y: auto; display: block !important; padding: 28px 32px 48px; }
+.warmup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.wu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 24px; }
+.wu-card h4 { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); margin-bottom: 16px; }
+.wu-bullet { display: flex; gap: 10px; font-size: 12.5px; color: var(--cream2); margin-bottom: 10px; line-height: 1.5; }
+.wu-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--violet); flex-shrink: 0; margin-top: 6px; }
+.kw-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border2); font-size: 12px; color: var(--cream2); font-family: var(--mono); }
+.kw-row:last-child { border-bottom: none; }
+.gvb { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gvb-col { padding: 12px 14px; border-radius: 4px; font-size: 11.5px; line-height: 1.6; }
+.gvb-col.good { border-left: 3px solid var(--green); background: var(--green-soft); color: var(--cream2); }
+.gvb-col.bad { border-left: 3px solid var(--red); background: rgba(224,82,82,0.08); color: var(--cream2); }
+.gvb-label { font-family: var(--mono); font-size: 8px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+.gvb-col.good .gvb-label { color: var(--green); }
+.gvb-col.bad .gvb-label { color: var(--red); }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.prompt-box { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; font-size: 11.5px; color: var(--cream2); line-height: 1.7; }
+
+/* COPY BUTTON */
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--violet-soft);
+  color: var(--violet);
+  border: 1px solid var(--violet-mid);
+  padding: 7px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: var(--violet); color: white; border-color: var(--violet); }
+.copy-btn.copied { background: var(--green-soft); color: var(--green); border-color: rgba(74,222,128,0.25); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">Ark<span>.</span></div>
+  <div class="tb-client">
+    <div class="name">Ashyun Bhandari</div>
+    <div class="role">BUSINESS ANALYST & PRODUCT OWNER · MELBOURNE</div>
+  </div>
+  <div class="tb-status"><span class="pulse-dot"></span>FULL WORK RIGHTS · AVAILABLE NOW</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('companies', this)">Companies <span class="tab-badge">16</span></div>
+  <div class="tab" onclick="switchTab('scripts', this)">Scripts <span class="tab-badge">3</span></div>
+  <div class="tab" onclick="switchTab('replies', this)">Replies <span class="tab-badge">3</span></div>
+  <div class="tab" onclick="switchTab('warmup', this)">Warm Up <span class="tab-badge">4</span></div>
+</div>
+
+<div class="main">
+
+<!-- COMPANIES PANEL -->
+<div class="panel active" id="panel-companies">
+  <div class="co-sidebar">
+    <div class="sb-label">Priority First</div>
+    <div class="sidebar-featured active" id="sb-frankieone" onclick="showCompany('frankieone')">
+      <div class="eyebrow">Strongest Fit · Priority 1</div>
+      <div class="co-name">FrankieOne</div>
+      <div class="co-sub">Identity verification is their whole product</div>
+    </div>
+
+    <div class="sb-label">Tier 1</div>
+    <div class="sidebar-item tier1" id="sb-airwallex" onclick="showCompany('airwallex')"><div class="idx">02</div><div class="info"><div class="co-name">Airwallex</div><div class="co-sector">Fintech · Payments</div></div></div>
+    <div class="sidebar-item tier1" id="sb-zeller" onclick="showCompany('zeller')"><div class="idx">03</div><div class="info"><div class="co-name">Zeller</div><div class="co-sector">Fintech · SME Payments</div></div></div>
+    <div class="sidebar-item tier1" id="sb-xero" onclick="showCompany('xero')"><div class="idx">04</div><div class="info"><div class="co-name">Xero</div><div class="co-sector">Fintech · Accounting SaaS</div></div></div>
+    <div class="sidebar-item tier1" id="sb-nab" onclick="showCompany('nab')"><div class="idx">05</div><div class="info"><div class="co-name">NAB</div><div class="co-sector">Banking</div></div></div>
+    <div class="sidebar-item tier1" id="sb-anz" onclick="showCompany('anz')"><div class="idx">06</div><div class="info"><div class="co-name">ANZ</div><div class="co-sector">Banking</div></div></div>
+    <div class="sidebar-item tier1" id="sb-intersystems" onclick="showCompany('intersystems')"><div class="idx">07</div><div class="info"><div class="co-name">InterSystems</div><div class="co-sector">Healthtech · Health Data</div></div></div>
+    <div class="sidebar-item tier1" id="sb-judobank" onclick="showCompany('judobank')"><div class="idx">08</div><div class="info"><div class="co-name">Judo Bank</div><div class="co-sector">Business Banking</div></div></div>
+
+    <div class="sb-label">Tier 2</div>
+    <div class="sidebar-item tier2" id="sb-lumary" onclick="showCompany('lumary')"><div class="idx">09</div><div class="info"><div class="co-name">Lumary</div><div class="co-sector">Healthtech · NDIS Software</div></div></div>
+    <div class="sidebar-item tier2" id="sb-kismet" onclick="showCompany('kismet')"><div class="idx">10</div><div class="info"><div class="co-name">Kismet</div><div class="co-sector">Healthtech · NDIS Platform</div></div></div>
+    <div class="sidebar-item tier2" id="sb-mable" onclick="showCompany('mable')"><div class="idx">11</div><div class="info"><div class="co-name">Mable</div><div class="co-sector">Healthtech · Care Marketplace</div></div></div>
+    <div class="sidebar-item tier2" id="sb-cultureamp" onclick="showCompany('cultureamp')"><div class="idx">12</div><div class="info"><div class="co-name">Culture Amp</div><div class="co-sector">Product · HR Tech</div></div></div>
+    <div class="sidebar-item tier2" id="sb-seek" onclick="showCompany('seek')"><div class="idx">13</div><div class="info"><div class="co-name">SEEK</div><div class="co-sector">Product · Jobs Platform</div></div></div>
+    <div class="sidebar-item tier2" id="sb-reagroup" onclick="showCompany('reagroup')"><div class="idx">14</div><div class="info"><div class="co-name">REA Group</div><div class="co-sector">Product · PropTech</div></div></div>
+    <div class="sidebar-item tier2" id="sb-employmenthero" onclick="showCompany('employmenthero')"><div class="idx">15</div><div class="info"><div class="co-name">Employment Hero</div><div class="co-sector">HR & Payroll Tech</div></div></div>
+    <div class="sidebar-item tier2" id="sb-envato" onclick="showCompany('envato')"><div class="idx">16</div><div class="info"><div class="co-name">Envato</div><div class="co-sector">Product · Marketplace</div></div></div>
+  </div>
+
+  <div class="co-detail" id="co-detail">
+
+    <div class="co-detail-view active" id="detail-frankieone">
+      <div class="co-eyebrow t1">Strongest Fit · Priority 1</div>
+      <div class="co-title">FrankieOne</div>
+      <div class="co-sector-line">Fintech · Identity & Fraud · Melbourne</div>
+      <div class="numbers-row"><div class="num-pill">80% KYC time cut</div><div class="num-pill">$1B+ claims processed</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Manager</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Head of Product</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Search for the Product or Engineering lead building their identity checks and open with the 80% KYC reduction. Identity verification is their whole product, so that number is close to a direct case study for the exact problem they solve every day.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-airwallex">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">Airwallex</div>
+      <div class="co-sector-line">Fintech · Payments · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">0→1,000+ users</div><div class="num-pill">80% KYC time cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Manager</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Reach the Product or Delivery lead on their onboarding or compliance squad and lead with the neo-bank's launch numbers. Onboarding is where a payments platform loses the most users, and that is the exact problem you already solved.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-zeller">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">Zeller</div>
+      <div class="co-sector-line">Fintech · SME Payments · Melbourne</div>
+      <div class="numbers-row"><div class="num-pill">0→1,000+ users</div><div class="num-pill">30% carryover cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Owner</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">B</div><div class="tmpl-name">Ops Leader DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Message their Product Lead directly, not a recruiter, and open with how fast the neo-bank scaled from zero. A scale-up cares about proof you can ship under pressure, not a long process history.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-xero">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">Xero</div>
+      <div class="co-sector-line">Fintech · Accounting SaaS · Melbourne</div>
+      <div class="numbers-row"><div class="num-pill">30% carryover cut</div><div class="num-pill">40% onboarding cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Manager</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">B</div><div class="tmpl-name">Ops Leader DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Approach a Business Analyst or Delivery Manager on the platform team and lead with the backlog discipline number. Xero runs structured BA career paths, so a documentation-first record adds up quickly there.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-nab">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">NAB</div>
+      <div class="co-sector-line">Banking · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">$1B+ claims processed</div><div class="num-pill">30% carryover cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">BA Chapter Lead</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Connect with a BA Chapter Lead and open with the claims platform scale, four hundred thousand members and a billion plus in claims. NAB hires BAs by the dozen and grades on exactly this kind of compliance-grade requirements work.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-anz">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">ANZ</div>
+      <div class="co-sector-line">Banking · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">0→1,000+ users</div><div class="num-pill">80% KYC time cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Owner</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Squad Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Message a Squad Delivery Lead and lead with the neo-bank launch and the KYC number together. ANZ runs a large agile BA community, so a genuine zero to one build stands out against generic banking applicants.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-intersystems">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">InterSystems</div>
+      <div class="co-sector-line">Healthtech · Health Data · Melbourne</div>
+      <div class="numbers-row"><div class="num-pill">$1B+ claims processed</div><div class="num-pill">40% onboarding cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Manager</div><div class="job-title-line">Implementation Analyst</div><div class="job-title-line">Business Analyst</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Reach their Product or Implementation lead and open with the US healthcare claims work directly. Health data interoperability is a narrow specialism here, and that background is genuinely rare in this market.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-judobank">
+      <div class="co-eyebrow t1">Tier 1</div>
+      <div class="co-title">Judo Bank</div>
+      <div class="co-sector-line">Business Banking · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">80% KYC time cut</div><div class="num-pill">0→1,000+ users</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">A</div><div class="tmpl-name">Decision-Maker DM</div></div>
+      </div>
+      <div class="context-card t1"><div class="label">Outreach Direction</div><div class="body">Message a Delivery Lead on their lending or onboarding team and lead with the KYC reduction number. A challenger bank still building out risk and onboarding tooling will recognise that problem immediately.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-lumary">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Lumary</div>
+      <div class="co-sector-line">Healthtech · NDIS & Aged Care Software · Australia</div>
+      <div class="numbers-row"><div class="num-pill">$1B+ claims processed</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Manager</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Implementation Consultant</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Connect with a Product Manager and mention the NDIS provider work you're doing right now before anything else. You are already inside their market, so the healthcare claims background becomes a second, stronger point.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-kismet">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Kismet</div>
+      <div class="co-sector-line">Healthtech · NDIS Care Platform · Australia</div>
+      <div class="numbers-row"><div class="num-pill">$1B+ claims processed</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Owner</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Head of Product</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Reach the Head of Product or Founder and open with the NDIS technology work happening right now at Entrusted Care Living. A small platform team responds faster to someone already solving the same compliance problem.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-mable">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Mable</div>
+      <div class="co-sector-line">Healthtech · Care Marketplace · Australia</div>
+      <div class="numbers-row"><div class="num-pill">$1B+ claims processed</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Product Lead</div><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Manager</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Message a Product Lead and lead with the claims platform scale before anything else. A two sided care marketplace lives on compliance and matching logic, and that is exactly the Viveka background.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-cultureamp">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Culture Amp</div>
+      <div class="co-sector-line">Product · HR Tech · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">30% carryover cut</div><div class="num-pill">40% onboarding cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">B</div><div class="tmpl-name">Ops Leader DM</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Approach a Business Analyst or Delivery Lead and open with the backlog carryover reduction. A mature product org values requirements discipline as much as domain fit, so let the process number carry the message.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-seek">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">SEEK</div>
+      <div class="co-sector-line">Product · Jobs Platform · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">30% carryover cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Manager</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Find a peer Business Analyst or Product Owner rather than a hiring manager and ask how their teams run sprints. A large product org gets flooded with cold pitches, so a genuine process question travels further than an ask.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-reagroup">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">REA Group</div>
+      <div class="co-sector-line">Product · PropTech · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">0→1,000+ users</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Reach a Business Analyst or Delivery Lead as a peer conversation first, referencing the neo-bank build. Property platforms run heavy release cadences, and a real zero to one story opens the door better than a direct pitch.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-employmenthero">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Employment Hero</div>
+      <div class="co-sector-line">HR & Payroll Tech · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">40% onboarding cut</div><div class="num-pill">80% KYC time cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Manager</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">B</div><div class="tmpl-name">Ops Leader DM</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Message a Business Analyst or Product Owner and lead with the onboarding time cut from Viveka. HR and payroll tech lives and dies on onboarding friction, so that number speaks directly to the product.</div></div>
+    </div>
+
+    <div class="co-detail-view" id="detail-envato">
+      <div class="co-eyebrow t2">Tier 2</div>
+      <div class="co-title">Envato</div>
+      <div class="co-sector-line">Product · Marketplace · Melbourne HQ</div>
+      <div class="numbers-row"><div class="num-pill">30% carryover cut</div><div class="num-pill">40% onboarding cut</div></div>
+      <div class="co-grid">
+        <div><h4>Find on LinkedIn</h4><div class="job-title-line">Business Analyst</div><div class="job-title-line">Product Owner</div><div class="job-title-line">Delivery Lead</div></div>
+        <div><h4>Use Template</h4><div class="tmpl-letter">C</div><div class="tmpl-name">Peer Referral</div></div>
+      </div>
+      <div class="context-card t2"><div class="label">Outreach Direction</div><div class="body">Approach a Business Analyst or Delivery Lead as a peer question about their sprint process, not a pitch. A marketplace this size values people who can point to shipped outcomes, so let the carryover number do the talking.</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCRIPTS PANEL -->
+<div class="panel" id="panel-scripts">
+  <div class="scripts-head">
+    <h2>Approved <em>Scripts</em></h2>
+    <div class="sub">One connection note, three DM templates. Pick the template the company card points to.</div>
+    <div class="tmpl-choices">
+      <div class="tmpl-choice active" id="choice-A" onclick="switchTemplate('A', this)"><div class="big-letter">A</div><div class="t-name">Decision-Maker DM</div><div class="t-for">Primary hiring lead, main sector</div></div>
+      <div class="tmpl-choice" id="choice-B" onclick="switchTemplate('B', this)"><div class="big-letter">B</div><div class="t-name">Ops Leader DM</div><div class="t-for">Finance / ops lead, smaller business</div></div>
+      <div class="tmpl-choice" id="choice-C" onclick="switchTemplate('C', this)"><div class="big-letter">C</div><div class="t-name">Peer Referral</div><div class="t-for">Curiosity-led, no job ask</div></div>
+    </div>
+  </div>
+  <div class="scripts-body">
+    <div class="conn-strip">
+      <div class="cs-label">Connection Note</div>
+      <div class="cs-count">228 chars</div>
+      <div class="cs-text" id="conn-note-text">Hi [First Name], I'm a BA and Product Owner in Melbourne, four years across fintech and healthcare delivery. Your work at [Company] caught my eye, would like to connect.</div>
+      <button class="copy-btn" id="conn-copy" onclick="copyEl('conn-note-text','conn-copy')">Copy</button>
+    </div>
+
+    <div class="tmpl-panel active" id="tmpl-panel-A">
+      <div class="tmpl-block">
+        <div class="tmpl-block-head">Template A , Decision-Maker DM</div>
+        <div class="tmpl-block-body" id="tmplA-text">Hi [First Name],
+
+[Specific observation about their product or team's recent work].
+
+I've spent four years sitting exactly in that problem. As Product Owner on Nepal's first neo-banking platform, I cut manual KYC verification time by 80% by shipping AI-powered identity checks, and took the platform from zero to 1,000+ active users in month one. Before that I was the sole business analyst on a US healthcare platform handling $1B+ in claims for 400,000+ members.
+
+I'm Melbourne-based with full working rights, looking for my next Business Analyst or Product Owner role. If [Company] has anything opening on your team, I'd value a quick conversation about how you're structuring things right now.
+
+Ashyun</div>
+        <div class="tmpl-block-footer"><span class="wc">152 words</span><button class="copy-btn" id="tmplA-copy" onclick="copyEl('tmplA-text','tmplA-copy')">Copy</button></div>
+      </div>
+    </div>
+
+    <div class="tmpl-panel" id="tmpl-panel-B">
+      <div class="tmpl-block">
+        <div class="tmpl-block-head">Template B , Ops Leader DM</div>
+        <div class="tmpl-block-body" id="tmplB-text">Hi [First Name],
+
+[Specific observation about their business or recent growth].
+
+I spent four years turning messy operational problems into shippable outcomes, most recently cutting onboarding and verification time by 80% on a fast-growing fintech product, and reducing sprint carryover by 30% while running a hundred-ticket backlog across three teams. Before that, I owned requirements end to end on a healthcare platform processing over a billion dollars in claims.
+
+I'm based in Melbourne now with full working rights, looking for a Business Analyst or Product Owner role where I can bring that same discipline. Would you be open to a short chat about how [Company] is structuring its next phase of growth?
+
+Ashyun</div>
+        <div class="tmpl-block-footer"><span class="wc">141 words</span><button class="copy-btn" id="tmplB-copy" onclick="copyEl('tmplB-text','tmplB-copy')">Copy</button></div>
+      </div>
+    </div>
+
+    <div class="tmpl-panel" id="tmpl-panel-C">
+      <div class="tmpl-block">
+        <div class="tmpl-block-head">Template C , Peer Referral</div>
+        <div class="tmpl-block-body" id="tmplC-text">Hi [First Name],
+
+I've been following how your team runs delivery at [Company], and had a couple of questions, not a pitch.
+
+I'm a Business Analyst and Product Owner, four years across fintech and healthcare, most recently taking a neo-banking platform from zero to 1,000+ users and cutting KYC time by 80%. I'm curious how a team your size handles the handoff between product and engineering, since that's the part I find most people get wrong.
+
+If you ever have fifteen minutes, I'd genuinely like to hear how you approach it. Always happy to return the favour if useful on your end.
+
+Ashyun</div>
+        <div class="tmpl-block-footer"><span class="wc">108 words</span><button class="copy-btn" id="tmplC-copy" onclick="copyEl('tmplC-text','tmplC-copy')">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPLIES PANEL -->
+<div class="panel" id="panel-replies">
+  <div class="replies-scroll">
+    <div class="reply-card">
+      <div class="reply-head"><span class="rnum">01</span><span class="rsit">They ask for resume or more info</span></div>
+      <div class="reply-body" id="reply1-text">Thanks for getting back to me. Attaching my resume now, happy to send my LinkedIn too if useful. Quick summary: four years across fintech and healthcare, sole BA on a $1B+ claims platform, Product Owner on Nepal's first neo-bank with 0 to 1,000+ users. Open to a call this week if you want to talk through fit.</div>
+      <div class="reply-footer"><button class="copy-btn" id="reply1-copy" onclick="copyEl('reply1-text','reply1-copy')">Copy</button></div>
+    </div>
+    <div class="reply-card">
+      <div class="reply-head"><span class="rnum">02</span><span class="rsit">Not right now</span></div>
+      <div class="reply-body" id="reply2-text">Understood, appreciate you being straight with me. If anything opens up on your team down the line I'd welcome the conversation. Would it be alright if I checked back in a couple of months, or is there someone else at [Company] worth reaching out to in the meantime?</div>
+      <div class="reply-footer"><button class="copy-btn" id="reply2-copy" onclick="copyEl('reply2-text','reply2-copy')">Copy</button></div>
+    </div>
+    <div class="reply-card">
+      <div class="reply-head"><span class="rnum">03</span><span class="rsit">Good exchange, then silence 7+ days</span></div>
+      <div class="reply-body" id="reply3-text">Hi [First Name], following up in case this slipped, no worries if timing's off right now. Still keen to continue the conversation whenever suits, or happy to leave it here if it's not the right fit. Let me know either way.</div>
+      <div class="reply-footer"><button class="copy-btn" id="reply3-copy" onclick="copyEl('reply3-text','reply3-copy')">Copy</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- WARM UP PANEL -->
+<div class="panel" id="panel-warmup">
+  <div class="warmup-grid">
+    <div class="wu-card">
+      <h4>What To Comment On</h4>
+      <div class="wu-bullet"><span class="wu-dot"></span>Product launch announcements from fintech or healthtech companies</div>
+      <div class="wu-bullet"><span class="wu-dot"></span>Posts about KYC, identity verification, or compliance friction</div>
+      <div class="wu-bullet"><span class="wu-dot"></span>Agile delivery and backlog war stories from PMs or POs</div>
+      <div class="wu-bullet"><span class="wu-dot"></span>Melbourne tech leaders posting about local hiring or market shifts</div>
+      <div class="wu-bullet"><span class="wu-dot"></span>Healthcare claims data or interoperability thought leadership</div>
+    </div>
+    <div class="wu-card">
+      <h4>How To Find These Posts</h4>
+      <div class="kw-row">agile delivery Melbourne <button class="copy-btn" onclick="copyKw(this,'agile delivery Melbourne')">Copy</button></div>
+      <div class="kw-row">KYC automation <button class="copy-btn" onclick="copyKw(this,'KYC automation')">Copy</button></div>
+      <div class="kw-row">product owner fintech <button class="copy-btn" onclick="copyKw(this,'product owner fintech')">Copy</button></div>
+      <div class="kw-row">healthcare claims data <button class="copy-btn" onclick="copyKw(this,'healthcare claims data')">Copy</button></div>
+      <div class="kw-row">NDIS technology <button class="copy-btn" onclick="copyKw(this,'NDIS technology')">Copy</button></div>
+    </div>
+    <div class="wu-card">
+      <h4>Good vs Bad Comment</h4>
+      <div class="gvb">
+        <div class="gvb-col good"><span class="gvb-label">Good</span>We hit the same wall on a neo-banking build, onboarding drop-off traced straight back to manual KYC steps. Cutting that verification time end to end changed retention more than any feature we shipped after. Curious how you're measuring the handoff points on your side.</div>
+        <div class="gvb-col bad"><span class="gvb-label">Bad</span>Great post! So true, thanks for sharing!</div>
+      </div>
+    </div>
+    <div class="wu-card">
+      <div class="prompt-head"><h4 style="margin-bottom:0;">Personalised AI Prompt</h4><button class="copy-btn" id="prompt-copy" onclick="copyEl('prompt-text','prompt-copy')">Copy</button></div>
+      <div class="prompt-box" id="prompt-text">Write a LinkedIn comment as Ashyun Bhandari, a Business Analyst and Product Owner with four years across fintech and healthcare delivery in Nepal and Australia. Reference his experience cutting KYC verification time by 80% on a neo-banking platform and owning requirements on a $1B+ healthcare claims platform where relevant. Keep the tone direct and plain, no filler openers, no exclamation marks, first person, under 60 words, and end with a genuine question rather than a compliment.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function showCompany(slug) {
+  document.querySelectorAll('.co-detail-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item, .sidebar-featured').forEach(i => i.classList.remove('active'));
+  document.getElementById('detail-' + slug).classList.add('active');
+  document.getElementById('sb-' + slug).classList.add('active');
+  document.getElementById('co-detail').scrollTop = 0;
+}
+
+function switchTemplate(id, el) {
+  document.querySelectorAll('.tmpl-choice').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tmpl-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tmpl-panel-' + id).classList.add('active');
+}
+
+function copyEl(bodyId, btnId) {
+  const text = document.getElementById(bodyId).textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(btnId);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function copyKw(el, text) {
+  navigator.clipboard.writeText(text);
+  const orig = el.textContent;
+  el.textContent = 'Done';
+  setTimeout(() => { el.textContent = orig; }, 1500);
+}
+</script>
+</body>
+</html>
